@@ -317,29 +317,39 @@
   display: flex;
   flex-direction: column;
   opacity: 0.38;
-  transition: border-color 0.25s ease, opacity 0.25s ease;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    opacity 0.3s ease,
+    transform 0.3s ease;
 }
 
 .result-card.is-active {
   opacity: 1;
+  transform: translateY(-2px);
 }
 
 .result-card.profit {
-  background: rgba(20, 240, 176, 0.08);
-  border-color: rgba(20, 240, 176, 0.18);
+  background: rgba(5, 37, 34, 0.88);
+  border-color: rgba(20, 240, 176, 0.12);
 }
 
 .result-card.loss {
-  background: rgba(255, 77, 106, 0.08);
-  border-color: rgba(255, 77, 106, 0.18);
+  background: rgba(42, 18, 27, 0.88);
+  border-color: rgba(255, 77, 106, 0.12);
 }
 
 .result-card.profit.is-active {
+  background: rgba(9, 70, 57, 0.96);
   border-color: rgba(20, 240, 176, 0.7);
+  box-shadow: 0 0 24px rgba(20, 240, 176, 0.22), inset 0 0 20px rgba(20, 240, 176, 0.08);
 }
 
 .result-card.loss.is-active {
+  background: rgba(75, 26, 39, 0.96);
   border-color: rgba(255, 77, 106, 0.7);
+  box-shadow: 0 0 24px rgba(255, 77, 106, 0.2), inset 0 0 20px rgba(255, 77, 106, 0.07);
 }
 
 .result-top {
@@ -373,11 +383,21 @@
 }
 
 .result-card.profit .status-pill {
+  background: rgba(20, 240, 176, 0.16);
+  box-shadow: none;
+}
+
+.result-card.profit.is-active .status-pill {
   background: var(--neon-mint);
   box-shadow: 0 0 10px rgba(20, 240, 176, 0.7);
 }
 
 .result-card.loss .status-pill {
+  background: rgba(255, 77, 106, 0.16);
+  box-shadow: none;
+}
+
+.result-card.loss.is-active .status-pill {
   background: var(--loss-red);
   box-shadow: 0 0 10px rgba(255, 77, 106, 0.7);
 }
@@ -439,11 +459,11 @@
   direction: ltr;
 }
 
-.result-card.profit .stat-value {
+.result-card.profit.is-active .stat-value {
   color: #bfffe8;
 }
 
-.result-card.loss .stat-value {
+.result-card.loss.is-active .stat-value {
   color: #ffd6dc;
 }
 
@@ -562,7 +582,7 @@ html[dir="ltr"] .header-counters .visitor-counter {
 }
 
 .neutral-card {
-  opacity: 1;
+  opacity: 0.38;
 }
 
 .brand-logo {

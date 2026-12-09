@@ -26,6 +26,14 @@
     onlineCounter: document.getElementById("online-counter"),
     onlineCount: document.getElementById("online-count")
   };
+  const topbar = document.querySelector(".topbar");
+
+  function updateTopbarScrollState() {
+    topbar.classList.toggle("is-scrolled", window.scrollY > 0);
+  }
+
+  window.addEventListener("scroll", updateTopbarScrollState, { passive: true });
+  updateTopbarScrollState();
 
   let renderFrameId = null;
   let presenceSessionId = null;
