@@ -5,8 +5,8 @@
     grid-template-columns: 1fr;
     grid-template-areas:
       "form"
-      "results"
-      "ads";
+      "ads"
+      "results";
     gap: 14px;
   }
 
