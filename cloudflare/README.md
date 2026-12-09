@@ -53,7 +53,8 @@ The displayed number is approximate because browsers may pause background tabs
 or delay network requests.
 
 `ALLOWED_ORIGIN` in `cloudflare/wrangler.toml` must match the exact origin of
-the Pages site (no path or trailing slash). Update it whenever the Pages
-account name or custom domain changes, then deploy the Worker again. Do not
-change the HMAC key after the counter is in use, or existing IPs will be
-counted again.
+the site (no path or trailing slash). For the custom domain, use
+`https://fc-calculator.com`. After changing it, deploy the Worker again so
+both counters accept requests from the new domain. The existing D1 database
+and its visitor total are unchanged. Do not change the HMAC key after the
+counter is in use, or existing IPs will be counted again.
