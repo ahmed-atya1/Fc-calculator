@@ -118,7 +118,6 @@ button {
 .field label,
 .section-title,
 .brand-name,
-.brand-subtitle,
 .result-title,
 .stat-label,
 .break-even-label,
@@ -174,12 +173,9 @@ button {
 }
 
 .brand-logo {
-  width: 54px;
-  height: 54px;
-
-  border-radius: 16px;
-
-  object-fit: cover;
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
 }
 
 .brand-copy {
@@ -200,13 +196,4 @@ button {
   letter-spacing: 0.01em;
 
   color: var(--text-main);
-}
-
-.brand-subtitle {
-  margin: 0;
-
-  font-size: 0.95rem;
-  color: var(--text-muted);
-
-  font-weight: 600;
 }
