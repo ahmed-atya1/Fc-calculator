@@ -11,9 +11,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
     <link rel="icon" type="image/png" href="assets/images/fc-calculator.png" />
-    <link rel="stylesheet" href="css/base.css?v=20261210-3" />
-    <link rel="stylesheet" href="css/components.css?v=20261210-3" />
-    <link rel="stylesheet" href="css/responsive.css?v=20261210-3" />
+    <link rel="stylesheet" href="css/base.css?v=20261210-5" />
+    <link rel="stylesheet" href="css/components.css?v=20261210-5" />
+    <link rel="stylesheet" href="css/responsive.css?v=20261210-7" />
     <script src="js/config.js" defer></script>
     <script src="js/i18n.js?v=20261210-2" defer></script>
     <script src="js/calculator.js?v=20261209-1" defer></script>
@@ -22,11 +22,24 @@
   <body>
     <div class="page-shell">
       <header class="topbar">
-        <button type="button" class="language-switch" id="language-switch" aria-label="Switch language to English">
-          <span data-language-option="ar">AR</span>
-          <span class="language-divider" aria-hidden="true">|</span>
-          <span data-language-option="en">EN</span>
-        </button>
+        <div class="header-tools">
+          <button type="button" class="language-switch" id="language-switch" aria-label="Switch language to English">
+            <span data-language-option="ar">AR</span>
+            <span class="language-divider" aria-hidden="true">|</span>
+            <span data-language-option="en">EN</span>
+          </button>
+          <div class="header-counters">
+            <aside class="visitor-counter online-counter" id="online-counter" aria-label="عدد المتصلين الآن" data-i18n-aria-label="onlineCounter">
+              <span class="visitor-counter-label" data-i18n="onlineNow">متصل الآن</span>
+              <strong id="online-count">جارٍ التحميل</strong>
+              <span class="online-indicator" aria-hidden="true"></span>
+            </aside>
+            <aside class="visitor-counter" aria-label="إجمالي زوار الموقع" data-i18n-aria-label="visitorCounter">
+              <span class="visitor-counter-label" data-i18n="visitorCount">عدد الزوار</span>
+              <strong id="visitor-count" data-cache-key="fc-visitor-count" aria-live="polite">جارٍ التحميل</strong>
+            </aside>
+          </div>
+        </div>
         <div class="brand" aria-label="FC Calculator" data-i18n-aria-label="brand">
           <img class="brand-logo" src="assets/images/fc-calculator.png" alt="FC Calculator logo" width="54" height="54" loading="eager" data-i18n-alt="logoAlt" />
           <div class="brand-copy">
@@ -199,29 +212,6 @@
           </section>
         </div>
       </main>
-      <div class="visitor-area">
-        <aside class="visitor-counter online-counter" id="online-counter" aria-label="عدد المتصلين الآن" data-i18n-aria-label="onlineCounter">
-          <span class="visitor-counter-label" data-i18n="onlineNow">متصل الآن</span>
-          <strong id="online-count">جارٍ التحميل</strong>
-          <span class="online-indicator" aria-hidden="true"></span>
-        </aside>
-
-        <div class="utility-row">
-          <footer class="site-footer">
-            <a class="social-link" href="https://x.com/qii96_" target="_blank" rel="noopener noreferrer" aria-label="X @qii96_">
-              <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M18.9 2h3.52l-7.68 8.78L22.4 22h-6.94l-5.43-7.94L4.3 22H.78l8.22-9.39L1.6 2h7.1l4.9 7.2L18.9 2Zm-1.24 18h1.95L7.1 3.9H5.08L17.66 20Z"/>
-              </svg>
-              <span>@qii96_</span>
-            </a>
-          </footer>
-
-          <aside class="visitor-counter" aria-label="إجمالي زوار الموقع" data-i18n-aria-label="visitorCounter">
-            <strong id="visitor-count" data-cache-key="fc-visitor-count" aria-live="polite">جارٍ التحميل</strong>
-            <span class="visitor-counter-label" data-i18n="visitorCount">عدد الزوار</span>
-          </aside>
-        </div>
-      </div>
       <footer class="legal-footer">
         <nav class="legal-nav" aria-label="روابط الموقع" data-i18n-aria-label="legalNav">
           <a href="privacy.html" data-i18n="privacyLink">سياسة الخصوصية</a>

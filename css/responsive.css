@@ -39,34 +39,95 @@
   }
 }
 
+@media (max-width: 900px) {
+  .topbar {
+    gap: clamp(4px, calc(2.07vw - 2.6px), 16px);
+  }
+
+  .brand {
+    flex: 0 0 auto;
+    gap: clamp(5px, calc(3.16vw - 12.4px), 16px);
+  }
+
+  .brand-logo {
+    flex: 0 0 auto;
+    width: clamp(32px, calc(9.79vw + 0.67px), 64px);
+    height: clamp(32px, calc(9.79vw + 0.67px), 64px);
+  }
+
+  .brand-name {
+    white-space: nowrap;
+  }
+
+  .header-tools {
+    flex: 0 1 auto;
+    min-width: 0;
+    gap: clamp(3px, calc(1.034vw - 0.31px), 9px);
+  }
+
+  .header-counters {
+    flex: 0 1 auto;
+    min-width: 0;
+    gap: clamp(1.5px, calc(0.948vw - 1.53px), 7px);
+  }
+
+  .language-switch {
+    min-height: clamp(30px, calc(2.07vw + 23.38px), 42px);
+    padding: clamp(3px, calc(0.862vw + 0.24px), 8px)
+      clamp(4px, calc(1.724vw - 1.52px), 14px);
+    gap: clamp(3px, calc(0.862vw + 0.24px), 8px);
+    font-size: clamp(10.24px, calc(0.717vw + 7.945px), 0.9rem);
+  }
+
+  .header-counters .visitor-counter {
+    gap: clamp(2px, calc(0.517vw + 0.345px), 5px);
+    padding: clamp(3px, calc(0.517vw + 1.35px), 6px)
+      clamp(3px, calc(1.034vw - 0.31px), 9px);
+    font-size: clamp(9.92px, calc(0.441vw + 8.51px), 0.78rem);
+  }
+
+  .header-counters .visitor-counter-label {
+    font-size: clamp(8.64px, calc(0.662vw + 6.52px), 0.78rem);
+  }
+
+  .header-counters .visitor-counter strong {
+    font-size: clamp(10.24px, calc(0.772vw + 7.77px), 0.92rem);
+  }
+
+  .header-counters .online-indicator {
+    width: clamp(6px, calc(0.345vw + 4.9px), 8px);
+    height: clamp(6px, calc(0.345vw + 4.9px), 8px);
+    flex-basis: clamp(6px, calc(0.345vw + 4.9px), 8px);
+  }
+}
+
 @media (max-width: 560px) {
   .page-shell {
     padding: 18px 10px 20px;
   }
 
   .topbar {
-    gap: 10px;
-    margin-bottom: 16px;
+    flex-wrap: nowrap;
+    margin-bottom: 10px;
   }
 
   .brand {
-    gap: 9px;
+    flex: 0 0 auto;
   }
 
-  .brand-logo {
-    width: 48px;
-    height: 48px;
+  .header-tools {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  .header-counters {
+    flex: 0 1 auto;
+    min-width: 0;
+    justify-content: flex-start;
   }
 
   .brand-name {
-    font-size: clamp(1.45rem, 7vw, 2rem);
-  }
-
-  .language-switch {
-    min-height: 38px;
-    padding: 7px 10px;
-    gap: 6px;
-    font-size: 0.82rem;
+    font-size: clamp(0.78rem, calc(8.125vw - 13.5px), 2rem);
   }
 
   .ad-banner {
@@ -229,26 +290,6 @@
     min-height: 44px;
     margin-top: 12px;
     padding: 9px 14px;
-  }
-
-  .visitor-counter {
-    gap: 8px;
-    padding: 10px;
-    font-size: 0.9rem;
-  }
-
-  .visitor-counter strong {
-    font-size: 1rem;
-  }
-
-  .utility-row {
-    gap: 10px;
-    width: 100%;
-    margin-top: 12px;
-  }
-
-  .visitor-area {
-    margin-top: 16px;
   }
 
   .middle-ad-column {

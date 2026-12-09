@@ -120,8 +120,7 @@ button {
 .result-title,
 .stat-label,
 .break-even-label,
-.footer-copy,
-.social-link {
+.footer-copy {
   unicode-bidi: plaintext;
 }
 
@@ -153,11 +152,17 @@ button {
 ========================================= */
 
 .topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
   display: flex;
   align-items: center;
   justify-content: space-between;
   direction: ltr;
-  margin-bottom: 26px;
+  gap: 16px;
+  margin-bottom: 16px;
+  padding: 8px 0;
+  background: transparent;
 }
 
 /* =========================================
@@ -189,6 +194,19 @@ button {
   align-items: flex-start;
 
   gap: 2px;
+}
+
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  direction: ltr;
+}
+
+.header-counters {
+  display: flex;
+  align-items: center;
+  gap: 7px;
 }
 
 .language-switch {
