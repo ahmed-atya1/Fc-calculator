@@ -178,17 +178,17 @@
 
   .results-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
+    gap: 6px;
   }
 
   .result-card {
-    padding: 11px 9px 10px;
+    padding: 10px 8px 9px;
     border-radius: 16px;
   }
 
   .result-top {
     gap: 5px;
-    margin-bottom: 4px;
+    margin-bottom: 3px;
   }
 
   .result-title {
@@ -203,7 +203,7 @@
 
   .amount-wrap {
     gap: 5px;
-    margin: 7px 0 10px;
+    margin: 5px 0 7px;
     font-size: 1.4rem;
   }
 
@@ -213,12 +213,12 @@
   }
 
   .stat-list {
-    gap: 6px;
+    gap: 5px;
   }
 
   .stat-row {
     gap: 4px;
-    padding: 6px 5px;
+    padding: 5px;
   }
 
   .stat-label {
@@ -237,12 +237,12 @@
   }
 
   .break-even {
-    margin-top: 9px;
-    padding-top: 8px;
+    margin-top: 7px;
+    padding-top: 6px;
   }
 
   .break-even-label {
-    margin-bottom: 5px;
+    margin-bottom: 4px;
     font-size: 0.7rem;
   }
 
