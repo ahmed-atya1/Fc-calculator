@@ -21,17 +21,29 @@
     padding: 22px 12px 24px;
   }
 
+  .topbar {
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+
   .brand {
-    gap: 12px;
+    gap: 9px;
   }
 
   .brand-logo {
-    width: 58px;
-    height: 58px;
+    width: 48px;
+    height: 48px;
   }
 
-  .section-title {
-    font-size: 1.06rem;
+  .brand-name {
+    font-size: clamp(1.45rem, 7vw, 2rem);
+  }
+
+  .language-switch {
+    min-height: 38px;
+    padding: 7px 10px;
+    gap: 6px;
+    font-size: 0.82rem;
   }
 
   .panel,
@@ -65,5 +77,14 @@
   .utility-row {
     gap: 10px;
     width: 100%;
+  }
+
+  .content-card {
+    margin-top: 22px;
+    padding: 18px 15px;
+  }
+
+  .legal-nav {
+    gap: 8px 14px;
   }
 }

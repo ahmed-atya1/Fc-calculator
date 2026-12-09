@@ -34,6 +34,19 @@
   let stepperRepeat = null;
   const pointerDownButtons = new WeakSet();
 
+  function setCounterStatus(element, key) {
+    element.dataset.statusKey = key;
+    element.textContent = global.FC_I18N ? global.FC_I18N.t(key) : key;
+  }
+
+  document.addEventListener("fc:languagechange", function () {
+    [elements.visitorCount, elements.onlineCount].forEach(function (element) {
+      if (element.dataset.statusKey) {
+        setCounterStatus(element, element.dataset.statusKey);
+      }
+    });
+  });
+
   function animateNumber(element, endValue, decimals) {
     if (element._rafId) {
       cancelAnimationFrame(element._rafId);
@@ -290,11 +303,12 @@
   async function loadVisitorCount() {
     if (!fc.VISITOR_API_URL) {
       if (elements.visitorCount.dataset.hasCachedValue !== "true") {
-        elements.visitorCount.textContent = "غير مفعّل";
+        setCounterStatus(elements.visitorCount, "disabled");
       }
       return;
     }
 
+    setCounterStatus(elements.visitorCount, "loading");
     try {
       const response = await fetch(fc.VISITOR_API_URL, { cache: "no-store" });
       if (!response.ok) {
@@ -308,6 +322,7 @@
 
       elements.visitorCount.textContent = result.total.toLocaleString("en-US");
       elements.visitorCount.dataset.hasCachedValue = "true";
+      delete elements.visitorCount.dataset.statusKey;
       try {
         localStorage.setItem(elements.visitorCount.dataset.cacheKey, String(result.total));
       } catch (error) {
@@ -315,7 +330,7 @@
       }
     } catch (error) {
       if (elements.visitorCount.dataset.hasCachedValue !== "true") {
-        elements.visitorCount.textContent = "غير متاح";
+        setCounterStatus(elements.visitorCount, "unavailable");
       }
       console.error("تعذر تحميل عداد الزوار:", error);
     }
@@ -373,11 +388,12 @@
       }
 
       elements.onlineCount.textContent = result.total.toLocaleString("en-US");
+      delete elements.onlineCount.dataset.statusKey;
       elements.onlineCounter.classList.add("is-connected");
       elements.onlineCounter.classList.remove("is-unavailable");
     } catch (error) {
       const wasUnavailable = elements.onlineCounter.classList.contains("is-unavailable");
-      elements.onlineCount.textContent = "غير متاح";
+      setCounterStatus(elements.onlineCount, "unavailable");
       elements.onlineCounter.classList.remove("is-connected");
       elements.onlineCounter.classList.add("is-unavailable");
       if (!wasUnavailable) {
@@ -390,7 +406,7 @@
 
   function startPresenceCounter() {
     if (!fc.PRESENCE_API_URL) {
-      elements.onlineCount.textContent = "غير مفعّل";
+      setCounterStatus(elements.onlineCount, "disabled");
       elements.onlineCounter.classList.add("is-unavailable");
       return;
     }
