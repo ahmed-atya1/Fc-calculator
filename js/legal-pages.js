@@ -24,6 +24,13 @@
         ["contactHeadingOne", "contactIntro"]
       ],
       contactLink: true
+    },
+    disclaimer: {
+      title: "disclaimerLink",
+      sections: [
+        ["disclaimerHeadingOne", "disclaimerTextOne"],
+        ["disclaimerHeadingTwo", "disclaimerTextTwo"]
+      ]
     }
   };
 

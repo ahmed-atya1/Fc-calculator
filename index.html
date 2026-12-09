@@ -11,11 +11,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
     <link rel="icon" type="image/png" href="assets/images/fc-calculator.png" />
-    <link rel="stylesheet" href="css/base.css?v=20261210-1" />
-    <link rel="stylesheet" href="css/components.css?v=20261210-1" />
-    <link rel="stylesheet" href="css/responsive.css?v=20261210-1" />
+    <link rel="stylesheet" href="css/base.css?v=20261210-3" />
+    <link rel="stylesheet" href="css/components.css?v=20261210-3" />
+    <link rel="stylesheet" href="css/responsive.css?v=20261210-3" />
     <script src="js/config.js" defer></script>
-    <script src="js/i18n.js?v=20261210-1" defer></script>
+    <script src="js/i18n.js?v=20261210-2" defer></script>
     <script src="js/calculator.js?v=20261209-1" defer></script>
     <script src="js/app.js?v=20261210-1" defer></script>
   </head>
@@ -35,8 +35,13 @@
         </div>
       </header>
 
+      <aside class="ad-slot ad-banner" aria-label="مساحة إعلانية" data-i18n-aria-label="adSlotLabel">
+        <span class="ad-slot-label" data-i18n="adPlaceholder">مساحة إعلانية</span>
+      </aside>
+
       <main class="calculator-wrap">
-        <section class="card panel form-panel" aria-label="نموذج الحساب" data-i18n-aria-label="formLabel">
+        <section class="card panel form-panel" aria-label="بيانات العملية" data-i18n-aria-label="formTitle">
+          <h2 class="panel-heading" data-i18n="formTitle">بيانات العملية</h2>
           <div class="field">
             <label for="buy-price" data-i18n="buyPriceLabel">سعر الشراء (للاعب الواحد)</label>
             <div class="player-control price-control">
@@ -71,12 +76,12 @@
               <button type="button" class="player-stepper" data-adjust-target="players-count" data-adjust-direction="1" aria-label="زيادة" data-i18n-aria-label="increase">+</button>
             </div>
             <div class="chip-row" aria-label="اختيارات سريعة" data-i18n-aria-label="quickChoices">
-              <button type="button" class="chip" data-players="5">5</button>
-              <button type="button" class="chip" data-players="10">10</button>
-              <button type="button" class="chip" data-players="25">25</button>
-              <button type="button" class="chip" data-players="50">50</button>
-              <button type="button" class="chip" data-players="100">100</button>
               <button type="button" class="chip" data-players="150">150</button>
+              <button type="button" class="chip" data-players="100">100</button>
+              <button type="button" class="chip" data-players="50">50</button>
+              <button type="button" class="chip" data-players="25">25</button>
+              <button type="button" class="chip" data-players="10">10</button>
+              <button type="button" class="chip" data-players="5">5</button>
             </div>
             <div class="capital-field">
               <label class="capital-label" for="capital-total" data-i18n="capitalLabel">رأس المال (المتاح أو المطلوب)</label>
@@ -95,6 +100,15 @@
 
           <button type="button" id="reset-btn" class="reset-btn" data-i18n="reset">إعادة تعيين</button>
         </section>
+
+        <aside class="middle-ad-column" aria-label="مساحات إعلانية" data-i18n-aria-label="adSlotsLabel">
+          <div class="ad-slot ad-square" aria-label="مساحة إعلانية" data-i18n-aria-label="adSlotLabel">
+            <span class="ad-slot-label" data-i18n="adPlaceholder">مساحة إعلانية</span>
+          </div>
+          <div class="ad-slot ad-square" aria-label="مساحة إعلانية" data-i18n-aria-label="adSlotLabel">
+            <span class="ad-slot-label" data-i18n="adPlaceholder">مساحة إعلانية</span>
+          </div>
+        </aside>
 
         <div class="results-column">
           <section class="card panel results-panel" aria-label="نتائج الحساب" data-i18n-aria-label="resultsLabel">
@@ -183,36 +197,37 @@
             </article>
             </div>
           </section>
-          <div class="visitor-area">
-            <aside class="visitor-counter online-counter" id="online-counter" aria-label="عدد المتصلين الآن" data-i18n-aria-label="onlineCounter">
-              <span class="visitor-counter-label" data-i18n="onlineNow">متصل الآن</span>
-              <strong id="online-count">جارٍ التحميل</strong>
-              <span class="online-indicator" aria-hidden="true"></span>
-            </aside>
-
-            <div class="utility-row">
-              <footer class="site-footer">
-                <a class="social-link" href="https://x.com/qii96_" target="_blank" rel="noopener noreferrer" aria-label="X @qii96_">
-                  <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M18.9 2h3.52l-7.68 8.78L22.4 22h-6.94l-5.43-7.94L4.3 22H.78l8.22-9.39L1.6 2h7.1l4.9 7.2L18.9 2Zm-1.24 18h1.95L7.1 3.9H5.08L17.66 20Z"/>
-                  </svg>
-                  <span>@qii96_</span>
-                </a>
-              </footer>
-
-              <aside class="visitor-counter" aria-label="إجمالي زوار الموقع" data-i18n-aria-label="visitorCounter">
-                <strong id="visitor-count" data-cache-key="fc-visitor-count" aria-live="polite">جارٍ التحميل</strong>
-                <span class="visitor-counter-label" data-i18n="visitorCount">عدد الزوار</span>
-              </aside>
-            </div>
-          </div>
         </div>
       </main>
+      <div class="visitor-area">
+        <aside class="visitor-counter online-counter" id="online-counter" aria-label="عدد المتصلين الآن" data-i18n-aria-label="onlineCounter">
+          <span class="visitor-counter-label" data-i18n="onlineNow">متصل الآن</span>
+          <strong id="online-count">جارٍ التحميل</strong>
+          <span class="online-indicator" aria-hidden="true"></span>
+        </aside>
+
+        <div class="utility-row">
+          <footer class="site-footer">
+            <a class="social-link" href="https://x.com/qii96_" target="_blank" rel="noopener noreferrer" aria-label="X @qii96_">
+              <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M18.9 2h3.52l-7.68 8.78L22.4 22h-6.94l-5.43-7.94L4.3 22H.78l8.22-9.39L1.6 2h7.1l4.9 7.2L18.9 2Zm-1.24 18h1.95L7.1 3.9H5.08L17.66 20Z"/>
+              </svg>
+              <span>@qii96_</span>
+            </a>
+          </footer>
+
+          <aside class="visitor-counter" aria-label="إجمالي زوار الموقع" data-i18n-aria-label="visitorCounter">
+            <strong id="visitor-count" data-cache-key="fc-visitor-count" aria-live="polite">جارٍ التحميل</strong>
+            <span class="visitor-counter-label" data-i18n="visitorCount">عدد الزوار</span>
+          </aside>
+        </div>
+      </div>
       <footer class="legal-footer">
         <nav class="legal-nav" aria-label="روابط الموقع" data-i18n-aria-label="legalNav">
           <a href="privacy.html" data-i18n="privacyLink">سياسة الخصوصية</a>
           <a href="about.html" data-i18n="aboutLink">من نحن</a>
           <a href="contact.html" data-i18n="contactLink">اتصل بنا</a>
+          <a href="disclaimer.html" data-i18n="disclaimerLink">إخلاء مسؤولية</a>
         </nav>
         <p data-i18n="copyright">أداة مجتمعية مستقلة للاعبي EA SPORTS FC.</p>
       </footer>

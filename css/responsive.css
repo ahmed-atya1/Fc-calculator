@@ -1,29 +1,52 @@
 /* Purpose: all responsive behavior and mobile layout rules. */
 
-@media (max-width: 860px) {
+@media (max-width: 960px) {
   .calculator-wrap {
     grid-template-columns: 1fr;
+    grid-template-areas:
+      "form"
+      "results"
+      "ads";
+    gap: 14px;
+  }
+
+  .form-panel {
+    grid-area: form;
   }
 
   .results-column {
-    grid-column: 1;
+    grid-area: results;
+    grid-column: auto;
     width: 100%;
     align-items: stretch;
   }
 
-  .utility-row {
-    margin-top: 24px;
+  .middle-ad-column {
+    grid-area: ads;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 170px));
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .ad-square {
+    max-width: 170px;
+  }
+
+  .ad-banner {
+    min-height: 72px;
+    margin-bottom: 14px;
   }
 }
 
 @media (max-width: 560px) {
   .page-shell {
-    padding: 22px 12px 24px;
+    padding: 18px 10px 20px;
   }
 
   .topbar {
     gap: 10px;
-    margin-bottom: 22px;
+    margin-bottom: 16px;
   }
 
   .brand {
@@ -46,9 +69,45 @@
     font-size: 0.82rem;
   }
 
+  .ad-banner {
+    min-height: 54px;
+    margin-bottom: 12px;
+  }
+
+  .ad-slot-label {
+    font-size: 0.68rem;
+  }
+
   .panel,
   .results-panel {
-    padding: 18px 14px 16px;
+    padding: 14px 11px 12px;
+  }
+
+  .panel-heading {
+    margin-bottom: 10px;
+    font-size: 1.05rem;
+  }
+
+  .field {
+    margin-bottom: 12px;
+  }
+
+  .field label {
+    margin-bottom: 6px;
+    font-size: 0.86rem;
+  }
+
+  .form-divider {
+    margin: 10px 0;
+  }
+
+  .input-wrap {
+    min-height: 44px;
+  }
+
+  .input-wrap input {
+    padding: 10px 12px;
+    font-size: 0.96rem;
   }
 
   .player-control {
@@ -57,11 +116,119 @@
   }
 
   .results-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .result-card {
+    padding: 11px 9px 10px;
+    border-radius: 16px;
+  }
+
+  .result-top {
+    gap: 5px;
+    margin-bottom: 4px;
+  }
+
+  .result-title {
+    font-size: 0.96rem;
+  }
+
+  .status-pill {
+    width: 12px;
+    height: 12px;
+    flex: 0 0 12px;
+  }
+
+  .amount-wrap {
+    gap: 5px;
+    margin: 7px 0 10px;
+    font-size: 1.4rem;
+  }
+
+  .amount-wrap .coin-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .stat-list {
+    gap: 6px;
+  }
+
+  .stat-row {
+    gap: 4px;
+    padding: 6px 5px;
+  }
+
+  .stat-label {
+    font-size: 0.7rem;
+    line-height: 1.35;
+  }
+
+  .stat-value {
+    gap: 3px;
+    font-size: 0.76rem;
+  }
+
+  .stat-value .coin-icon.small {
+    width: 12px;
+    height: 12px;
+  }
+
+  .break-even {
+    margin-top: 9px;
+    padding-top: 8px;
+  }
+
+  .break-even-label {
+    margin-bottom: 5px;
+    font-size: 0.7rem;
+  }
+
+  .break-even-value {
+    gap: 5px;
+    font-size: 0.9rem;
+  }
+
+  .break-even-value .coin-icon.small {
+    width: 13px;
+    height: 13px;
   }
 
   .chip-row {
     justify-content: center;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .chip {
+    min-width: 42px;
+    padding: 5px 7px;
+    font-size: 0.82rem;
+  }
+
+  .capital-label {
+    margin: 12px 0 6px;
+    font-size: 0.86rem;
+  }
+
+  .capital-control .capital-box {
+    min-height: 44px;
+  }
+
+  .capital-value {
+    font-size: 1.4rem;
+  }
+
+  .capital-value .coin-icon.small {
+    width: 18px;
+    height: 18px;
+  }
+
+  .reset-btn {
+    min-height: 44px;
+    margin-top: 12px;
+    padding: 9px 14px;
   }
 
   .visitor-counter {
@@ -77,11 +244,17 @@
   .utility-row {
     gap: 10px;
     width: 100%;
+    margin-top: 12px;
   }
 
-  .content-card {
-    margin-top: 22px;
-    padding: 18px 15px;
+  .visitor-area {
+    margin-top: 16px;
+  }
+
+  .middle-ad-column {
+    grid-template-columns: repeat(2, minmax(0, 116px));
+    gap: 8px;
+    margin-block: 0;
   }
 
   .legal-nav {
