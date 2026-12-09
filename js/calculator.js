@@ -59,7 +59,10 @@
   function calculateStats(input) {
     const buyPrice = parseNumericInput(input.buyPrice);
     const sellPrice = parseNumericInput(input.sellPrice);
-    const playersCount = Math.max(1, parseNumericInput(input.playersCount) || 1);
+    const playersCountInput = input.playersCount;
+    const playersCount = playersCountInput === undefined || playersCountInput === null || playersCountInput === ""
+      ? 1
+      : Math.max(0, parseNumericInput(playersCountInput));
 
     const netSell = sellPrice * global.FC.NET_RATE;
     const taxAmount = sellPrice * global.FC.TAX_RATE;

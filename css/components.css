@@ -33,6 +33,13 @@
   margin-bottom: 18px;
 }
 
+.form-divider {
+  height: 1px;
+  margin: 18px 0;
+  border: 0;
+  background: rgba(255, 255, 255, 0.14);
+}
+
 .field label {
   display: block;
   margin-bottom: 10px;
@@ -126,6 +133,11 @@
   height: 40px;
 }
 
+.price-control .player-input {
+  max-width: none;
+  height: auto;
+}
+
 .player-input input {
   text-align: center;
   padding: 10px 6px;
@@ -140,7 +152,20 @@
   border-radius: 16px;
   background: rgba(12, 16, 34, 0.32);
   display: flex;
+  align-items: center;
   justify-content: center;
+  transition: border-color 0.2s ease;
+}
+
+.capital-control .capital-box {
+  flex: 1 1 0;
+  min-width: 0;
+  width: auto;
+  min-height: 52px;
+}
+
+.capital-box:focus-within {
+  border-color: rgba(20, 240, 176, 0.8);
 }
 
 .capital-label {
@@ -152,9 +177,11 @@
 }
 
 .capital-value {
-  display: inline-flex;
+  display: flex;
   align-items: center;
+  justify-content: center;
   gap: 5px;
+  width: 100%;
   color: var(--text-main);
   font-size: 2rem;
   font-weight: 800;
@@ -163,9 +190,23 @@
   unicode-bidi: plaintext;
 }
 
+.capital-input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+  direction: ltr;
+}
+
 .capital-value .coin-icon.small {
   width: 22px;
   height: 22px;
+  flex: 0 0 auto;
 }
 
 .chip-row {

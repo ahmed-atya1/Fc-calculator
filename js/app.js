@@ -30,6 +30,7 @@
   let renderFrameId = null;
   let presenceSessionId = null;
   let presenceRequestPending = false;
+  let capitalBudgetMode = false;
   let stepperRepeat = null;
   const pointerDownButtons = new WeakSet();
 
@@ -71,6 +72,7 @@
   }
 
   function setPlayersValue(value) {
+    capitalBudgetMode = false;
     const safeValue = Math.max(1, Number(fc.digitsOnly(value)) || 1);
     elements.playersCount.value = fc.formatNumber(String(safeValue));
     syncChipState(safeValue);
@@ -130,7 +132,15 @@
       return;
     }
 
-    input.value = nextValue ? fc.formatNumber(String(nextValue)) : "";
+    if (input === elements.capitalTotal) {
+      capitalBudgetMode = true;
+    }
+
+    if (nextValue === 0 && input !== elements.capitalTotal) {
+      input.value = "";
+    } else {
+      input.value = fc.formatNumber(String(nextValue));
+    }
     render();
   }
 
@@ -209,9 +219,15 @@
   function render() {
     const buyPrice = fc.parseNumericInput(elements.buyPrice.value);
     const sellPrice = fc.parseNumericInput(elements.sellPrice.value);
-    const playersCount = Math.max(1, fc.parseNumericInput(elements.playersCount.value) || 1);
+    let playersCount = Math.max(1, fc.parseNumericInput(elements.playersCount.value) || 1);
 
-    elements.capitalTotal.textContent = fc.formatNumber(String(buyPrice * playersCount));
+    if (capitalBudgetMode && buyPrice > 0) {
+      playersCount = Math.floor(fc.parseNumericInput(elements.capitalTotal.value) / buyPrice);
+      elements.playersCount.value = fc.formatNumber(String(playersCount));
+      syncChipState(playersCount);
+    } else if (!capitalBudgetMode) {
+      elements.capitalTotal.value = fc.formatNumber(String(buyPrice * playersCount));
+    }
 
     const hasAnyValue = buyPrice > 0 || sellPrice > 0;
     if (!hasAnyValue) {
@@ -266,6 +282,7 @@
     elements.buyPrice.value = "";
     elements.sellPrice.value = "";
     elements.playersCount.value = String(fc.DEFAULTS.playersCount);
+    capitalBudgetMode = false;
     syncChipState(fc.DEFAULTS.playersCount);
     render();
   }
@@ -402,6 +419,13 @@
   });
 
   elements.playersCount.addEventListener("input", function () {
+    capitalBudgetMode = false;
+    applyNumericInputFormatting(this);
+    scheduleRender();
+  });
+
+  elements.capitalTotal.addEventListener("input", function () {
+    capitalBudgetMode = true;
     applyNumericInputFormatting(this);
     scheduleRender();
   });
