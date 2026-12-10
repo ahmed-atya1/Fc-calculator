@@ -160,34 +160,9 @@
     });
   }
 
-  function initializeContactForm() {
-    document.addEventListener("submit", function (event) {
-      const form = event.target.closest("#contact-form");
-      if (!form) {
-        return;
-      }
-      event.preventDefault();
-
-      const email = config.CONTACT_EMAIL || "benattieh@gmail.com";
-
-      const values = new FormData(form);
-      const subject = "FC Calculator contact: " + values.get("name");
-      const body = [
-        "Name: " + values.get("name"),
-        "Email: " + values.get("email"),
-        "",
-        String(values.get("message"))
-      ].join("\n");
-      global.location.href = "mailto:" + email
-        + "?subject=" + encodeURIComponent(subject)
-        + "&body=" + encodeURIComponent(body);
-    });
-  }
-
   initializeAdSlots();
   initializeCookieBanner();
   initializeTipAccordions();
-  initializeContactForm();
 
   document.addEventListener("fc:languagechange", function (event) {
     const language = event.detail.language;
