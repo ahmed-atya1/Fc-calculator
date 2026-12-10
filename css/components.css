@@ -304,13 +304,13 @@
 }
 
 .results-panel {
-  padding: 12px;
+  padding: 10px;
 }
 
 .results-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 8px;
+  gap: 6px;
 }
 
 .result-card {
@@ -318,7 +318,7 @@
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: var(--radius-lg);
-  padding: 14px 14px 12px;
+  padding: 12px 14px 10px;
   display: flex;
   flex-direction: column;
   opacity: 0.38;
@@ -412,7 +412,7 @@
   align-items: center;
   justify-content: flex-start;
   gap: 10px;
-  margin: 6px 0 12px;
+  margin: 5px 0 10px;
   font-size: clamp(1.9rem, 2.7vw, 2.7rem);
   font-weight: 800;
   line-height: 1.1;
@@ -432,7 +432,7 @@
 
 .stat-list {
   display: grid;
-  gap: 8px;
+  gap: 7px;
   margin-top: 0;
 }
 
@@ -479,8 +479,8 @@
 }
 
 .break-even {
-  margin-top: 12px;
-  padding-top: 10px;
+  margin-top: 10px;
+  padding-top: 8px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
