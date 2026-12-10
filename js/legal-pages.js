@@ -73,7 +73,7 @@
       if (content.contactLink) {
         const contactEmail = window.FC && window.FC.CONTACT_EMAIL
           ? window.FC.CONTACT_EMAIL
-          : "YOUR_EMAIL@example.com";
+          : "benattieh@gmail.com";
         const emailLabel = document.createElement("p");
         emailLabel.textContent = window.FC_I18N.t("contactEmailLabel") + ": ";
         const emailLink = document.createElement("a");
@@ -120,10 +120,7 @@
         const hint = document.createElement("p");
         hint.className = "contact-form-hint";
         hint.textContent = window.FC_I18N.t("contactFormHint");
-        const status = document.createElement("p");
-        status.className = "contact-form-status";
-        status.setAttribute("aria-live", "polite");
-        form.append(submit, hint, status);
+        form.append(submit, hint);
         sectionElement.append(form);
       }
 

@@ -168,12 +168,7 @@
       }
       event.preventDefault();
 
-      const email = config.CONTACT_EMAIL || "YOUR_EMAIL@example.com";
-      const status = form.querySelector(".contact-form-status");
-      if (email === "YOUR_EMAIL@example.com") {
-        status.textContent = strings("contactEmailPlaceholderNotice");
-        return;
-      }
+      const email = config.CONTACT_EMAIL || "benattieh@gmail.com";
 
       const values = new FormData(form);
       const subject = "FC Calculator contact: " + values.get("name");
