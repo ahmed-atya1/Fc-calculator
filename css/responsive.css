@@ -5,9 +5,15 @@
     grid-template-columns: 1fr;
     grid-template-areas:
       "form"
-      "ads"
       "results";
     gap: 14px;
+  }
+
+  .calculator-wrap.has-ad-slots {
+    grid-template-areas:
+      "form"
+      "ads"
+      "results";
   }
 
   .form-panel {
@@ -19,6 +25,10 @@
     grid-column: auto;
     width: 100%;
     align-items: stretch;
+  }
+
+  .has-ad-slots .results-column {
+    grid-column: auto;
   }
 
   .middle-ad-column {
@@ -101,14 +111,66 @@
   }
 }
 
+@media (max-width: 760px) {
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 10px;
+  }
+
+  .brand {
+    order: 1;
+    align-self: center;
+  }
+
+  .header-tools {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    order: 0;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .header-counters {
+    order: 0;
+    justify-content: flex-end;
+  }
+
+  .cookie-banner {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .cookie-actions {
+    justify-content: flex-end;
+  }
+}
+
 @media (max-width: 560px) {
   .page-shell {
     padding: 18px 10px 20px;
   }
 
   .topbar {
-    flex-wrap: nowrap;
     margin-bottom: 10px;
+  }
+
+  .header-tools {
+    gap: 3px;
+  }
+
+  .header-counters {
+    gap: 2px;
+  }
+
+  .cookie-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
   }
 
   .brand {

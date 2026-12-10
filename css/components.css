@@ -12,17 +12,25 @@
 
 .calculator-wrap {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(170px, 0.58fr) minmax(0, 1.25fr);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
   gap: 18px;
   align-items: start;
 }
 
+.calculator-wrap.has-ad-slots {
+  grid-template-columns: minmax(0, 1.05fr) minmax(170px, 0.58fr) minmax(0, 1.25fr);
+}
+
 .results-column {
-  grid-column: 3;
+  grid-column: 2;
   display: flex;
   flex-direction: column;
   align-items: stretch;
   min-width: 0;
+}
+
+.has-ad-slots .results-column {
+  grid-column: 3;
 }
 
 .panel-heading {
@@ -660,6 +668,275 @@ html[dir="ltr"] .header-counters .visitor-counter {
   flex: 1;
   margin: 36px auto 0;
   width: 100%;
+}
+
+.editorial-main {
+  max-width: 960px;
+  flex: 1;
+  margin: 24px auto 0;
+  width: 100%;
+}
+
+.editorial-main > h1 {
+  margin: 0;
+  color: var(--text-main);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  text-align: center;
+}
+
+.editorial-content {
+  display: grid;
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.localized-content[lang="en"] {
+  display: none;
+}
+
+html[lang="en"] .localized-content[lang="ar"] {
+  display: none;
+}
+
+html[lang="en"] .localized-content[lang="en"] {
+  display: grid;
+}
+
+.guide-section h2,
+.faq-section h2 {
+  margin: 0 0 14px;
+  color: var(--text-main);
+  font-size: clamp(1.3rem, 2.3vw, 1.8rem);
+}
+
+.guide-section > summary,
+.faq-item > summary,
+.tip-detail > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.guide-section > summary::-webkit-details-marker,
+.faq-item > summary::-webkit-details-marker,
+.tip-detail > summary::-webkit-details-marker {
+  display: none;
+}
+
+.guide-section > summary h2 {
+  margin: 0;
+}
+
+.guide-section[open] > summary {
+  margin-bottom: 14px;
+}
+
+.guide-section > summary::after {
+  content: "+";
+  color: var(--neon-mint);
+  font-size: 1.2em;
+  font-weight: 800;
+}
+
+.guide-section[open] > summary::after {
+  content: "−";
+}
+
+.guide-section h2:not(:first-child) {
+  margin-top: 22px;
+}
+
+.guide-section h3,
+.faq-item h3 {
+  margin: 18px 0 6px;
+  color: var(--aqua-glow);
+  font-size: 1.04rem;
+}
+
+.guide-section p,
+.faq-item p {
+  margin: 0 0 14px;
+  color: var(--text-muted);
+  line-height: 1.85;
+}
+
+.trading-tips {
+  margin: 0;
+  padding-inline-start: 1.5rem;
+}
+
+.trading-tips li {
+  padding-inline-start: 0.35rem;
+}
+
+.trading-tips li + li {
+  margin-top: 14px;
+}
+
+.trading-tips h3 {
+  margin-top: 0;
+}
+
+.faq-item + .faq-item {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.faq-item h3 {
+  margin-top: 0;
+}
+
+.faq-item > summary h3 {
+  margin: 0;
+}
+
+.faq-item > summary {
+  padding: 2px 0;
+}
+
+.tip-detail > summary h3 {
+  margin: 0;
+  color: var(--aqua-glow);
+  font-size: 1.04rem;
+}
+
+.tip-detail > summary::after {
+  content: "+";
+  flex: 0 0 auto;
+  color: var(--neon-mint);
+  font-weight: 800;
+}
+
+.tip-detail[open] > summary::after {
+  content: "−";
+}
+
+.faq-item > summary::after {
+  content: "+";
+  color: var(--neon-mint);
+  font-weight: 800;
+}
+
+.faq-item[open] > summary::after {
+  content: "−";
+}
+
+.localized-footer-topics[lang="en"] {
+  display: none;
+}
+
+html[lang="en"] .localized-footer-topics[lang="ar"] {
+  display: none;
+}
+
+.localized-footer-topics {
+  display: inline-block;
+  margin: 0;
+  color: var(--aqua-glow);
+  text-decoration: none;
+}
+
+.localized-footer-topics:hover {
+  color: var(--neon-mint);
+  text-decoration: underline;
+}
+
+html[lang="en"] .localized-footer-topics[lang="en"] {
+  display: inline-block;
+}
+
+.cookie-banner {
+  position: fixed;
+  z-index: 20;
+  inset-inline: max(14px, calc((100vw - 1140px) / 2));
+  bottom: max(14px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 16px 18px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  background: rgba(6, 12, 32, 0.97);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.38);
+}
+
+.cookie-banner[hidden] {
+  display: none;
+}
+
+.cookie-banner h2 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+
+.cookie-banner p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.cookie-actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 8px;
+}
+
+.cookie-button {
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  color: var(--text-main);
+  font: inherit;
+  font-weight: 700;
+}
+
+.cookie-accept {
+  background: rgba(20, 240, 176, 0.18);
+}
+
+.cookie-reject {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.contact-form {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.contact-form label {
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid rgba(158, 245, 230, 0.2);
+  border-radius: 10px;
+  background: rgba(12, 16, 34, 0.56);
+  color: var(--text-main);
+}
+
+.contact-form textarea {
+  resize: vertical;
+}
+
+.contact-form .cookie-button {
+  justify-self: start;
+  margin-top: 8px;
+}
+
+.contact-form-hint,
+.contact-form-status {
+  font-size: 0.88rem;
 }
 
 .legal-card {

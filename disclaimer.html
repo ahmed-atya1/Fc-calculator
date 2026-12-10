@@ -5,16 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0a1030" />
     <meta name="description" content="إخلاء مسؤولية حاسبة FC: أداة مستقلة غير تابعة أو معتمدة من Electronic Arts أو EA SPORTS." data-i18n-content="disclaimerMeta" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FC Calculator" />
+    <meta property="og:title" content="إخلاء مسؤولية | حاسبة FC" data-i18n-content="disclaimerOgTitle" />
+    <meta property="og:description" content="إخلاء مسؤولية حاسبة FC: أداة مستقلة غير تابعة أو معتمدة من Electronic Arts أو EA SPORTS." data-i18n-content="disclaimerMeta" />
+    <meta property="og:locale" content="ar_SA" />
+    <meta property="og:url" content="https://fc-calculator.com/disclaimer.html" />
+    <meta property="og:image" content="https://fc-calculator.com/assets/images/fc-calculator.png" />
     <title>إخلاء مسؤولية | حاسبة FC</title>
+    <link rel="canonical" href="https://fc-calculator.com/disclaimer.html" />
+    <link rel="alternate" hreflang="ar" href="https://fc-calculator.com/disclaimer.html" />
+    <link rel="alternate" hreflang="en" href="https://fc-calculator.com/disclaimer.html?lang=en" />
+    <link rel="alternate" hreflang="x-default" href="https://fc-calculator.com/disclaimer.html" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
     <link rel="icon" type="image/png" href="assets/images/fc-calculator.png" />
     <link rel="stylesheet" href="css/base.css?v=20261210-7" />
-    <link rel="stylesheet" href="css/components.css?v=20261210-11" />
-    <link rel="stylesheet" href="css/responsive.css?v=20261210-9" />
-    <script src="js/i18n.js?v=20261210-2" defer></script>
-    <script src="js/legal-pages.js?v=20261210-2" defer></script>
+    <link rel="stylesheet" href="css/components.css?v=20261210-16" />
+    <link rel="stylesheet" href="css/responsive.css?v=20261210-13" />
+    <script src="js/config.js" defer></script>
+    <script src="js/i18n.js?v=20261210-10" defer></script>
+    <script src="js/legal-pages.js?v=20261210-4" defer></script>
+    <script src="js/site.js?v=20261210-9" defer></script>
   </head>
   <body data-legal-page="disclaimer" data-document-title="disclaimerLink">
     <div class="page-shell">
@@ -41,9 +54,25 @@
           <a href="privacy.html" data-i18n="privacyLink">سياسة الخصوصية</a>
           <a href="about.html" data-i18n="aboutLink">من نحن</a>
           <a href="contact.html" data-i18n="contactLink">اتصل بنا</a>
+          <a href="disclaimer.html" data-i18n="disclaimerLink">إخلاء مسؤولية</a>
+          <a class="localized-footer-topics" lang="ar" href="articles.html" data-i18n="articlesLink">المقالات</a>
+          <a class="localized-footer-topics" lang="en" href="articles.html" data-i18n="articlesLink">Articles</a>
+          <a class="localized-footer-topics" lang="ar" href="faq.html" data-i18n="faqLink">الأسئلة الشائعة</a>
+          <a class="localized-footer-topics" lang="en" href="faq.html" data-i18n="faqLink">Frequently asked questions</a>
         </nav>
         <p data-i18n="copyright">أداة مجتمعية مستقلة للاعبي EA SPORTS FC.</p>
       </footer>
+      <aside class="cookie-banner" id="cookie-banner" aria-labelledby="cookie-title" hidden>
+        <div>
+          <h2 id="cookie-title" data-i18n="cookieTitle">إعدادات الخصوصية</h2>
+          <p data-i18n="cookieMessage">نستخدم التخزين الضروري لتفضيلات الموقع. لا تُحمّل ملفات التحليلات أو الإعلانات غير الضرورية قبل موافقتك.</p>
+        </div>
+        <div class="cookie-actions">
+          <button type="button" class="cookie-button cookie-reject" data-cookie-choice="necessary" data-i18n="cookieNecessary">الضروري فقط</button>
+          <button type="button" class="cookie-button cookie-accept" data-cookie-choice="all" data-i18n="cookieAccept">موافق</button>
+        </div>
+        <p id="cookie-status" role="status"></p>
+      </aside>
     </div>
   </body>
 </html>

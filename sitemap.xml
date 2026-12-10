@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://fc-calculator.com/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://fc-calculator.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fc-calculator.com/?lang=en" />
+  </url>
+  <url>
+    <loc>https://fc-calculator.com/?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://fc-calculator.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fc-calculator.com/?lang=en" />
+  </url>
+  <url>
+    <loc>https://fc-calculator.com/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://fc-calculator.com/about.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fc-calculator.com/about.html?lang=en" />
+  </url>
+  <url>
+    <loc>https://fc-calculator.com/about.html?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://fc-calculator.com/about.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fc-calculator.com/about.html?lang=en" />
+  </url>
+  <url>
+    <loc>https://fc-calculator.com/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://fc-calculator.com/contact.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fc-calculator.com/contact.html?lang=en" />
+  </url>
+  <url>
+    <loc>https://fc-calculator.com/contact.html?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://fc-calculator.com/contact.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fc-calculator.com/contact.html?lang=en" />
+  </url>
+  <url>
+    <loc>https://fc-calculator.com/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://fc-calculator.com/privacy.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fc-calculator.com/privacy.html?lang=en" />
+  </url>
+  <url>
+    <loc>https://fc-calculator.com/privacy.html?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://fc-calculator.com/privacy.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fc-calculator.com/privacy.html?lang=en" />
+  </url>
+  <url>
+    <loc>https://fc-calculator.com/disclaimer.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://fc-calculator.com/disclaimer.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fc-calculator.com/disclaimer.html?lang=en" />
+  </url>
+  <url>
+    <loc>https://fc-calculator.com/disclaimer.html?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://fc-calculator.com/disclaimer.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fc-calculator.com/disclaimer.html?lang=en" />
+  </url>
+  <url>
+    <loc>https://fc-calculator.com/articles.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://fc-calculator.com/articles.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fc-calculator.com/articles.html?lang=en" />
+  </url>
+  <url>
+    <loc>https://fc-calculator.com/articles.html?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://fc-calculator.com/articles.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fc-calculator.com/articles.html?lang=en" />
+  </url>
+  <url>
+    <loc>https://fc-calculator.com/faq.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://fc-calculator.com/faq.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fc-calculator.com/faq.html?lang=en" />
+  </url>
+  <url>
+    <loc>https://fc-calculator.com/faq.html?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://fc-calculator.com/faq.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fc-calculator.com/faq.html?lang=en" />
+  </url>
+</urlset>

@@ -18,6 +18,8 @@
 
   global.FC.TAX_RATE = 0.05;
   global.FC.NET_RATE = 0.95;
+  global.FC.SHOW_AD_SLOTS = false;
+  global.FC.CONTACT_EMAIL = "YOUR_EMAIL@example.com";
   global.FC.DEFAULTS = {
     playersCount: 1,
     buyPrice: "",

@@ -6,18 +6,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0a1030" />
     <meta name="description" content="حاسبة ضريبة سوق الانتقالات في EA SPORTS FC لحساب الربح والخسارة وسعر التعادل." data-i18n-content="metaDescription" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FC Calculator" />
+    <meta property="og:title" content="حاسبة FC" data-i18n-content="siteTitle" />
+    <meta property="og:description" content="حاسبة ضريبة سوق الانتقالات في EA SPORTS FC لحساب الربح والخسارة وسعر التعادل." data-i18n-content="metaDescription" />
+    <meta property="og:locale" content="ar_SA" />
+    <meta property="og:url" content="https://fc-calculator.com/" />
+    <meta property="og:image" content="https://fc-calculator.com/assets/images/fc-calculator.png" />
     <title data-i18n="siteTitle">حاسبة FC</title>
+    <link rel="canonical" href="https://fc-calculator.com/" />
+    <link rel="alternate" hreflang="ar" href="https://fc-calculator.com/" />
+    <link rel="alternate" hreflang="en" href="https://fc-calculator.com/?lang=en" />
+    <link rel="alternate" hreflang="x-default" href="https://fc-calculator.com/" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
     <link rel="icon" type="image/png" href="assets/images/fc-calculator.png" />
     <link rel="stylesheet" href="css/base.css?v=20261210-7" />
-    <link rel="stylesheet" href="css/components.css?v=20261210-11" />
-    <link rel="stylesheet" href="css/responsive.css?v=20261210-9" />
+    <link rel="stylesheet" href="css/components.css?v=20261210-16" />
+    <link rel="stylesheet" href="css/responsive.css?v=20261210-13" />
     <script src="js/config.js" defer></script>
-    <script src="js/i18n.js?v=20261210-5" defer></script>
+    <script src="js/i18n.js?v=20261210-10" defer></script>
     <script src="js/calculator.js?v=20261209-1" defer></script>
     <script src="js/app.js?v=20261210-3" defer></script>
+    <script src="js/site.js?v=20261210-9" defer></script>
   </head>
   <body>
     <div class="page-shell">
@@ -48,9 +60,12 @@
         </div>
       </header>
 
-      <aside class="ad-slot ad-banner" aria-label="مساحة إعلانية 1" data-i18n-aria-label="adSlot1">
-        <span class="ad-slot-label" data-i18n="adSlot1">مساحة إعلانية 1</span>
-      </aside>
+      <!-- AD SLOT 1: فعّلها بعد قبول AdSense -->
+      <template id="ad-banner-template">
+        <aside class="ad-slot ad-banner" aria-label="مساحة إعلانية 1" data-i18n-aria-label="adSlot1">
+          <span class="ad-slot-label" data-i18n="adSlot1">مساحة إعلانية 1</span>
+        </aside>
+      </template>
 
       <main class="calculator-wrap">
         <section class="card panel form-panel" aria-label="بيانات العملية" data-i18n-aria-label="formTitle">
@@ -101,7 +116,7 @@
                 <button type="button" class="player-stepper" data-adjust-target="capital-total" data-adjust-direction="-1" aria-label="إنقاص رأس المال" data-i18n-aria-label="decreaseCapital">−</button>
                 <div class="capital-box">
                   <span class="capital-value">
-                    <img class="coin-icon small" src="assets/images/fc-coins-small.png" alt="" width="16" height="16" />
+                    <img class="coin-icon small" src="assets/images/fc-coins-small.png" alt="" width="16" height="16" loading="lazy" />
                     <input id="capital-total" class="capital-input" type="text" inputmode="numeric" value="0" aria-label="إجمالي رأس المال" data-i18n-aria-label="capitalTotal" />
                   </span>
                 </div>
@@ -113,21 +128,12 @@
           <button type="button" id="reset-btn" class="reset-btn" data-i18n="reset">إعادة تعيين</button>
         </section>
 
-        <aside class="middle-ad-column" aria-label="مساحات إعلانية" data-i18n-aria-label="adSlotsLabel">
-          <div class="ad-slot ad-square" aria-label="مساحة إعلانية 2" data-i18n-aria-label="adSlot2">
-            <span class="ad-slot-label" data-i18n="adSlot2">مساحة إعلانية 2</span>
-          </div>
-          <div class="ad-slot ad-square" aria-label="مساحة إعلانية 3" data-i18n-aria-label="adSlot3">
-            <span class="ad-slot-label" data-i18n="adSlot3">مساحة إعلانية 3</span>
-          </div>
-        </aside>
-
         <div class="results-column">
           <section class="card panel results-panel" aria-label="نتائج الحساب" data-i18n-aria-label="resultsLabel">
             <div class="results-grid">
             <article class="result-card profit neutral-card" id="profit-card" aria-live="polite">
               <div class="result-top">
-                <h3 class="result-title" data-i18n="netProfit">صافي الربح</h3>
+                <h2 class="result-title" data-i18n="netProfit">صافي الربح</h2>
                 <span class="status-pill" aria-hidden="true"></span>
               </div>
 
@@ -140,7 +146,7 @@
                 <div class="stat-row">
                   <span class="stat-label" data-i18n="profitPerPlayer">الربح للنسخة الواحدة بعد الضريبة</span>
                   <span class="stat-value">
-                    <img class="coin-icon small" src="assets/images/fc-coins-small.png" alt="" width="16" height="16" loading="eager" />
+                    <img class="coin-icon small" src="assets/images/fc-coins-small.png" alt="" width="16" height="16" loading="lazy" />
                     <span id="profit-per-player">0</span>
                   </span>
                 </div>
@@ -155,7 +161,7 @@
                 <div class="stat-row">
                   <span class="stat-label" data-i18n="totalCoins">إجمالي الكوينز</span>
                   <span class="stat-value">
-                    <img class="coin-icon small" src="assets/images/fc-coins-small.png" alt="" width="16" height="16" />
+                    <img class="coin-icon small" src="assets/images/fc-coins-small.png" alt="" width="16" height="16" loading="lazy" />
                     <span id="profit-coins-total">0</span>
                   </span>
                 </div>
@@ -164,7 +170,7 @@
               <div class="break-even">
                 <span class="break-even-label" data-i18n="breakEven">أقل سعر للخروج بدون خسارة</span>
                 <div class="break-even-value">
-                  <img class="coin-icon small" src="assets/images/fc-coins-small.png" alt="" width="16" height="16" loading="eager" />
+                  <img class="coin-icon small" src="assets/images/fc-coins-small.png" alt="" width="16" height="16" loading="lazy" />
                   <span id="break-even-profit">0</span>
                 </div>
               </div>
@@ -172,7 +178,7 @@
 
             <article class="result-card loss neutral-card" id="loss-card" aria-live="polite">
               <div class="result-top">
-                <h3 class="result-title" data-i18n="totalLoss">إجمالي الخسارة</h3>
+                <h2 class="result-title" data-i18n="totalLoss">إجمالي الخسارة</h2>
                 <span class="status-pill" aria-hidden="true"></span>
               </div>
 
@@ -185,7 +191,7 @@
                 <div class="stat-row">
                   <span class="stat-label" data-i18n="lossPerPlayer">الخسارة للنسخة الواحدة بعد الضريبة</span>
                   <span class="stat-value">
-                    <img class="coin-icon small" src="assets/images/fc-coins-small.png" alt="" width="16" height="16" loading="eager" />
+                    <img class="coin-icon small" src="assets/images/fc-coins-small.png" alt="" width="16" height="16" loading="lazy" />
                     <span id="loss-per-player">0</span>
                   </span>
                 </div>
@@ -200,7 +206,7 @@
                 <div class="stat-row">
                   <span class="stat-label" data-i18n="totalCoins">إجمالي الكوينز</span>
                   <span class="stat-value">
-                    <img class="coin-icon small" src="assets/images/fc-coins-small.png" alt="" width="16" height="16" />
+                    <img class="coin-icon small" src="assets/images/fc-coins-small.png" alt="" width="16" height="16" loading="lazy" />
                     <span id="loss-coins-total">0</span>
                   </span>
                 </div>
@@ -211,14 +217,42 @@
           </section>
         </div>
       </main>
+      <template id="ad-sidebar-template">
+        <aside class="middle-ad-column" aria-label="مساحات إعلانية" data-i18n-aria-label="adSlotsLabel">
+          <!-- AD SLOT 2: فعّلها بعد قبول AdSense -->
+          <div class="ad-slot ad-square" aria-label="مساحة إعلانية 2" data-i18n-aria-label="adSlot2">
+            <span class="ad-slot-label" data-i18n="adSlot2">مساحة إعلانية 2</span>
+          </div>
+          <!-- AD SLOT 3: فعّلها بعد قبول AdSense -->
+          <div class="ad-slot ad-square" aria-label="مساحة إعلانية 3" data-i18n-aria-label="adSlot3">
+            <span class="ad-slot-label" data-i18n="adSlot3">مساحة إعلانية 3</span>
+          </div>
+        </aside>
+      </template>
       <footer class="legal-footer">
         <nav class="legal-nav" aria-label="روابط الموقع" data-i18n-aria-label="legalNav">
           <a href="privacy.html" data-i18n="privacyLink">سياسة الخصوصية</a>
           <a href="about.html" data-i18n="aboutLink">من نحن</a>
           <a href="contact.html" data-i18n="contactLink">اتصل بنا</a>
+          <a href="disclaimer.html" data-i18n="disclaimerLink">إخلاء مسؤولية</a>
+          <a class="localized-footer-topics" lang="ar" href="articles.html" data-i18n="articlesLink">المقالات</a>
+          <a class="localized-footer-topics" lang="en" href="articles.html" data-i18n="articlesLink">Articles</a>
+          <a class="localized-footer-topics" lang="ar" href="faq.html" data-i18n="faqLink">الأسئلة الشائعة</a>
+          <a class="localized-footer-topics" lang="en" href="faq.html" data-i18n="faqLink">Frequently asked questions</a>
         </nav>
         <p data-i18n="copyright">أداة مجتمعية مستقلة للاعبي EA SPORTS FC.</p>
       </footer>
+      <aside class="cookie-banner" id="cookie-banner" aria-labelledby="cookie-title" hidden>
+        <div>
+          <h2 id="cookie-title" data-i18n="cookieTitle">إعدادات الخصوصية</h2>
+          <p data-i18n="cookieMessage">نستخدم التخزين الضروري لتفضيلات الموقع. لا تُحمّل ملفات التحليلات أو الإعلانات غير الضرورية قبل موافقتك.</p>
+        </div>
+        <div class="cookie-actions">
+          <button type="button" class="cookie-button cookie-reject" data-cookie-choice="necessary" data-i18n="cookieNecessary">الضروري فقط</button>
+          <button type="button" class="cookie-button cookie-accept" data-cookie-choice="all" data-i18n="cookieAccept">موافق</button>
+        </div>
+        <p id="cookie-status" role="status"></p>
+      </aside>
       <script>
         (function () {
           const counter = document.getElementById("visitor-count");
